@@ -6,8 +6,14 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 object Api {
-    private fun call(body: JSONObject): JSONObject =
-        JSONObject(Backend.post("/functions/v1/quick-handler", body))
+    /**
+     * Every AI request carries the student's course and the open sources picked for it
+     * (see OpenSources.kt), so the server can ground the model in them.
+     */
+    private fun call(body: JSONObject): JSONObject {
+        StudyContext.requestJson()?.let { body.put("course", StudyContext.courseName).put("sources", it) }
+        return JSONObject(Backend.post("/functions/v1/quick-handler", body))
+    }
 
     suspend fun generate(
         ex: Extracted, count: Int = 10, avoid: List<String> = emptyList(),
@@ -57,7 +63,10 @@ object Api {
     }
 
     suspend fun ask(context: String, question: String): String = withContext(Dispatchers.IO) {
-        call(JSONObject().put("mode", "ask").put("context", context.take(30_000)).put("question", question))
+        // The source list rides inside the context too, so the AI can point to it today.
+        val brief = StudyContext.brief()
+        val ctx = context.take(30_000 - brief.length) + brief
+        call(JSONObject().put("mode", "ask").put("context", ctx).put("question", question))
             .getString("answer")
     }
 

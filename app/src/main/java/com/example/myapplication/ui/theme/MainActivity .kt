@@ -131,6 +131,9 @@ fun WhizziesApp(
         }
         a.group == null -> RetryScreen(a, auth::loadGroup, auth::signOut)
         else -> WhizziesTheme(themeFor(a.group?.course)) {
+            // Tell the AI which course (and chosen units) to pick open sources for
+            val course = a.group?.course.orEmpty()
+            LaunchedEffect(course) { StudyContext.set(themeFor(course), UnitPrefs.get(ctx, course)) }
             MainTabs(a, auth, vm, chat, dm, events, match, account)
         }
     }
