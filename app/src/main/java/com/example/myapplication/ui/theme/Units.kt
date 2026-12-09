@@ -439,6 +439,9 @@ fun unitsFor(slug: String, year: Int?): List<String> =
     UNITS[slug].orEmpty()
         .map { shortUnit(it) }.distinct()
 
+/** The full unit titles for a course, as written in the curriculum guide (used to match open sources). */
+fun fullUnitsFor(slug: String): List<String> = UNITS[slug].orEmpty()
+
 /** "Strength of materials and structural analysis" becomes "Strength of materials" so it fits on the banner. */
 fun shortUnit(s: String): String {
     var t = s

@@ -98,6 +98,7 @@ fun StudyCentre(vm: QuizVm, onPick: () -> Unit) {
             Spacer(Modifier.height(12.dp))
             ActionTile("🗂️", "Practise saved questions", ready, Modifier.fillMaxWidth()) { sel?.let { vm.practiseSaved(it.id) } }
         }
+        OpenCourseLibrary(LocalCourse.current)
         Spacer(Modifier.height(24.dp))
     }
 

@@ -392,7 +392,7 @@ fun GroupHome(
     if (editUnits) {
         val slug = t.slug
         EditUnitsDialog(slug, yearOf(year), t.primary, units, onSave = {
-            UnitPrefs.save(ctx, g.course, it); units = it; editUnits = false
+            UnitPrefs.save(ctx, g.course, it); StudyContext.setUnits(it); units = it; editUnits = false
         }, onDismiss = { editUnits = false })
     }
     if (showDialog) {
